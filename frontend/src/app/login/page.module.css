@@ -1,0 +1,207 @@
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--surface-low);
+}
+
+.leftPanel {
+  flex: 1;
+  background-color: var(--primary);
+  background-image: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.leftPanel::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+}
+
+.logoArea {
+  z-index: 10;
+  text-align: center;
+}
+
+.logoArea h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.logoArea p {
+  color: var(--surface-high);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rightPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  box-shadow: 0 16px 40px rgba(24, 28, 32, 0.06);
+}
+
+.header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.header h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.errorBanner {
+  background-color: var(--error);
+  color: white;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.primaryBtn {
+  background-color: var(--primary);
+  color: var(--surface);
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.accentBtn {
+  background-color: var(--accent);
+  color: var(--text-main);
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(255, 210, 0, 0.2);
+}
+
+.accentBtn:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.secondaryBtn {
+  background-color: transparent;
+  color: var(--primary);
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  width: 100%;
+}
+
+.secondaryBtn:hover {
+  background-color: var(--surface-low);
+}
+
+.mfaSetup {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mfaSetup h3 {
+  font-size: 1.2rem;
+}
+
+.mfaSetup p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.qrContainer {
+  background: var(--surface-high);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.qrContainer img {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  .leftPanel {
+    flex: 0.3;
+  }
+  .rightPanel {
+    flex: 0.7;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+  .card {
+    padding: 2rem;
+    box-shadow: none;
+  }
+}

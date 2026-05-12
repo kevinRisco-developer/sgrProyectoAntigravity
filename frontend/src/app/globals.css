@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Stitch Design System: The Precision Press */
+  --primary: #006097;
+  --primary-container: #007abd;
+  --on-primary: #ffffff;
+  
+  --secondary: #43617d;
+  --secondary-container: #beddfe;
+  
+  --tertiary: #725c00;
+  --tertiary-container: #cca800;
+  --on-tertiary-container: #4d3e00;
+  --tertiary-fixed: #ffe07c;
+
+  /* Surfaces - The Layering Principle */
+  --surface: #f7f9ff;                    /* Base Background */
+  --surface-container-low: #f1f4fa;      /* Section grouping */
+  --surface-container: #ebeef4;
+  --surface-container-high: #e5e8ef;
+  --surface-container-highest: #e0e2e9;
+  --surface-container-lowest: #ffffff;  /* The "Sheet of Paper" Card */
+  
+  --on-surface: #181c20;
+  --on-surface-variant: #404851;
+  --outline-variant: rgba(112, 120, 130, 0.15); /* Ghost Border */
+
+  /* Typography */
+  --font-main: 'Inter', sans-serif;
+  
+  /* Shadows - Ambient Soft Glow */
+  --shadow-ambient: 0 16px 40px rgba(24, 28, 32, 0.06);
+  
+  /* Radius */
+  --radius-xl: 24px;
+  --radius-md: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Precision Press Typography */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+/* Editorial Buttons */
+.btn-primary {
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-container) 100%);
+  color: var(--on-primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-xl);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-cta {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-xl);
+  font-weight: 700;
+}
+
+/* Ghost Inputs */
+input, select, textarea {
+  background: var(--surface-container-high);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  color: var(--on-surface);
+  font-family: var(--font-main);
+}
+
+input:focus {
+  border-color: var(--primary);
+  background: var(--surface-container-lowest);
+  outline: none;
+}
