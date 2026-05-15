@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "cotizacion")
 public class cotizacion {
-    
+
     @Id
     @Column(name = "id_cotizacion")
     private String id; // El trigger genera 'CO001', etc.
@@ -24,14 +24,6 @@ public class cotizacion {
 
     @Column(name = "dias_credito")
     private int diasCredito;
-
-    private double subtotal;
-
-    @Column(name = "total_gastos")
-    private double totalGastos;
-
-    @Column(name = "total_final")
-    private double totalFinal;
 
     private int estado; // 1: Pendiente, 2: Aprobada, etc.
 

@@ -18,4 +18,7 @@ public interface usuarioRepository extends JpaRepository<usuario, Long> {
            "LOWER(u.nombre) LIKE LOWER(CONCAT('%', :q, '%')) OR " +
            "LOWER(u.apellido) LIKE LOWER(CONCAT('%', :q, '%')))")
     java.util.List<usuario> buscarClientesParaCotizacion(@Param("q") String q);
+
+    @Query(value = "CALL returnUsuarioByIdUsuario(:id)", nativeQuery = true)
+    Optional<usuario> findUsuarioByProcedure(@Param("id") Long id);
 }

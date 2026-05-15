@@ -28,12 +28,8 @@ public class CotizacionService {
         entity.setIdVendedor(dto.getIdVendedor());
         entity.setFechaEmision(LocalDateTime.now());
         entity.setDiasCredito(dto.getDiasCredito());
-        entity.setSubtotal(dto.getSubtotal());
-        entity.setTotalGastos(dto.getTotalGastos());
-        entity.setTotalFinal(dto.getTotalFinal());
         entity.setEstado(1); // 1: Pendiente
         entity.setObservacion(dto.getObservacion());
-        
         return mapToDto(repository.save(entity));
     }
 
@@ -47,9 +43,6 @@ public class CotizacionService {
 
         entity.setIdCliente(dto.getIdCliente());
         entity.setDiasCredito(dto.getDiasCredito());
-        entity.setSubtotal(dto.getSubtotal());
-        entity.setTotalGastos(dto.getTotalGastos());
-        entity.setTotalFinal(dto.getTotalFinal());
         entity.setObservacion(dto.getObservacion());
 
         return mapToDto(repository.save(entity));
@@ -73,9 +66,6 @@ public class CotizacionService {
         dto.setIdVendedor(entity.getIdVendedor());
         dto.setFechaEmision(entity.getFechaEmision());
         dto.setDiasCredito(entity.getDiasCredito());
-        dto.setSubtotal(entity.getSubtotal());
-        dto.setTotalGastos(entity.getTotalGastos());
-        dto.setTotalFinal(entity.getTotalFinal());
         dto.setEstado(entity.getEstado());
         dto.setObservacion(entity.getObservacion());
         return dto;

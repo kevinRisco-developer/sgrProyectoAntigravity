@@ -13,8 +13,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 @RestController
-@RequestMapping("/gasto_detalle")
+@RequestMapping("/api/gasto_detalle")
+@PreAuthorize("hasAnyRole('1', '2')")
 public class gasto_detalleController {
     @Autowired
     private gasto_detalleRepository gasto_detalleRepository;

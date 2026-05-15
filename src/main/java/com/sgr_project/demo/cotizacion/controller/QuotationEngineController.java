@@ -6,11 +6,12 @@ import com.sgr_project.demo.cotizacion.dto.CotizacionRequestDto;
 import com.sgr_project.demo.cotizacion.dto.DetalleCotizacionDto;
 import com.sgr_project.demo.cotizacion.dto.GastoRequestDto;
 import com.sgr_project.demo.cotizacion.dto.ResumenFinancieroDto;
-import com.sgr_project.demo.cotizacion.entity.GastoCotizacion;
+import com.sgr_project.demo.gasto.entity.gasto_detalle;
 import com.sgr_project.demo.cotizacion.entity.TipoUnidad;
 import com.sgr_project.demo.cotizacion.entity.cotizacion;
 import com.sgr_project.demo.cotizacion.service.QuotationEngineService;
 import com.sgr_project.demo.producto.entity.producto;
+import com.sgr_project.demo.producto.entity.gramaje;
 import com.sgr_project.demo.usuario.entity.usuario;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -38,15 +39,21 @@ public class QuotationEngineController {
     }
 
     @GetMapping("/buscar/productos")
-    @PreAuthorize("hasRole('2')")
+    @PreAuthorize("hasAnyRole('1', '2')")
     public ResponseEntity<ApiResponse<List<producto>>> buscarProductos(@RequestParam String q) {
         return ResponseEntity.ok(ApiResponse.ok("Productos encontrados", service.buscarProductos(q)));
     }
 
     @GetMapping("/buscar/unidades")
-    @PreAuthorize("hasRole('2')")
+    @PreAuthorize("hasAnyRole('1', '2')")
     public ResponseEntity<ApiResponse<List<TipoUnidad>>> buscarUnidades(@RequestParam String q) {
         return ResponseEntity.ok(ApiResponse.ok("Unidades encontradas", service.buscarUnidades(q)));
+    }
+
+    @GetMapping("/buscar/gramajes/{idProducto}")
+    @PreAuthorize("hasAnyRole('1', '2')")
+    public ResponseEntity<ApiResponse<List<gramaje>>> buscarGramajesPorProducto(@PathVariable Long idProducto) {
+        return ResponseEntity.ok(ApiResponse.ok("Gramajes encontrados", service.buscarGramajesPorProducto(idProducto)));
     }
 
     @PostMapping(consumes = "multipart/form-data")
@@ -103,8 +110,14 @@ public class QuotationEngineController {
 
     @GetMapping("/gastos/{id}")
     @PreAuthorize("hasAnyRole('1', '2')")
-    public ResponseEntity<ApiResponse<List<GastoCotizacion>>> obtenerGastos(@PathVariable String id) {
+    public ResponseEntity<ApiResponse<List<gasto_detalle>>> obtenerGastos(@PathVariable String id) {
         return ResponseEntity.ok(ApiResponse.ok("Gastos de la cotización", service.obtenerGastos(id)));
+    }
+
+    @GetMapping("/detalles/{id}")
+    @PreAuthorize("hasAnyRole('1', '2')")
+    public ResponseEntity<ApiResponse<List<com.sgr_project.demo.cotizacion.entity.detalle_cotizacion>>> obtenerDetalles(@PathVariable String id) {
+        return ResponseEntity.ok(ApiResponse.ok("Detalles de la cotización", service.obtenerDetalles(id)));
     }
 
     @GetMapping("/finanzas/{id}")
@@ -122,5 +135,11 @@ public class QuotationEngineController {
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(ApiResponse.error(e.getMessage()));
         }
+    }
+
+    @GetMapping("/usuario/{id}")
+    @PreAuthorize("hasAnyRole('1', '2')")
+    public ResponseEntity<ApiResponse<usuario>> obtenerUsuario(@PathVariable Long id) {
+        return ResponseEntity.ok(ApiResponse.ok("Usuario encontrado", service.obtenerUsuarioPorId(id)));
     }
 }

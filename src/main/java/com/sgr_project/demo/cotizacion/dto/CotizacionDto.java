@@ -11,9 +11,6 @@ public class CotizacionDto {
     private Long idVendedor;
     private LocalDateTime fechaEmision;
     private int diasCredito;
-    private double subtotal;
-    private double totalGastos;
-    private double totalFinal;
     private int estado;
     private String observacion;
     private List<DetalleCotizacionDto> detalles;

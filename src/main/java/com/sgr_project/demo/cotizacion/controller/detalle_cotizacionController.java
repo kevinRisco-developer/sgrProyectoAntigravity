@@ -22,13 +22,13 @@ public class detalle_cotizacionController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('2')")
-    public void eliminar(@PathVariable Integer id) {
+    public void eliminar(@PathVariable Long id) {
         repository.deleteById(id);
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('2')")
-    public detalle_cotizacion actualizar(@PathVariable Integer id,
+    public detalle_cotizacion actualizar(@PathVariable Long id,
             @RequestBody detalle_cotizacion detalles) {
         detalle_cotizacion entity = repository.findById(id).orElse(null);
         if (entity != null) {
